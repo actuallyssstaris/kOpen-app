@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}} · kOpen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="kOpen">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/reader.css?v=26">
+</head>
+<body class="reader-page" data-book="{{ID}}">
+
+<header class="reader-bar">
+  <a class="reader-back" href="/" aria-label="Back to the library">←</a>
+  <p class="reader-title">{{TITLE}}</p>
+  <button class="reader-offline" id="offline" type="button" hidden>Save</button>
+  <button class="reader-contents reader-aa" id="aa" type="button" aria-expanded="false" aria-label="Text settings">Aa</button>
+  <button class="reader-contents" type="button" aria-expanded="false">Contents</button>
+</header>
+
+<main class="reader-stage" id="stage">
+  <iframe id="page" title="{{TITLE}}" sandbox="allow-same-origin"></iframe>
+  <img id="plate" alt="" hidden>
+  <button class="reader-zone reader-prev" type="button" aria-label="Previous page"></button>
+  <button class="reader-zone reader-next" type="button" aria-label="Next page"></button>
+  <button class="reader-retry" id="retry" type="button" hidden>Tap to retry</button>
+  <p class="reader-end" id="end" aria-live="polite"></p>
+</main>
+
+<footer class="reader-rail"><span id="rail"><i></i></span><em class="reader-wait" id="wait" hidden aria-hidden="true"></em><b id="percent">0%</b></footer>
+
+<button class="reader-scrim" type="button" aria-label="Close the panel" hidden></button>
+<nav class="reader-toc" id="toc" role="dialog" aria-modal="true" aria-label="Contents" hidden>
+  <button class="reader-toc-close" type="button" aria-label="Close the contents">×</button>
+</nav>
+
+<section class="reader-offline-panel" id="offline-panel" role="dialog" aria-modal="true" aria-label="Offline copy" hidden>
+  <button class="reader-toc-close reader-offline-close" type="button" aria-label="Close the offline copy">×</button>
+  <h2>Offline copy</h2>
+  <p id="offline-state"></p>
+  <button class="reader-offline-action" id="offline-action" type="button" data-action="save">Save</button>
+</section>
+
+<section class="reader-offline-panel reader-settings" id="settings" role="dialog" aria-label="Text settings" hidden>
+  <button class="reader-toc-close" type="button" data-close aria-label="Close the settings">×</button>
+  <h2>Text</h2>
+  <div class="set-row"><span>Size</span><button type="button" data-size="-1">A−</button><b id="size-now"></b><button type="button" data-size="1">A+</button></div>
+  <div class="set-row"><span>Font</span><button type="button" data-font="serif">Serif</button><button type="button" data-font="sans">Sans</button></div>
+  <div class="set-row"><span>Spacing</span><button type="button" data-spacing="1.4">Tight</button><button type="button" data-spacing="1.62">Normal</button><button type="button" data-spacing="1.9">Loose</button></div>
+  <div class="set-row"><span>Page</span><button type="button" data-theme="">Auto</button><button type="button" data-theme="light">Light</button><button type="button" data-theme="sepia">Sepia</button><button type="button" data-theme="dark">Dark</button></div>
+</section>
+
+<script src="/pwa.js?v=1" defer></script>
+<script src="/reader.js?v=16" defer></script>
+
+</body>
+</html>

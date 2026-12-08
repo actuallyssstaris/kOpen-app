@@ -1,0 +1,77 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: never
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: cargo check
+        env:
+          RUSTFLAGS: -D warnings
+        run: |
+          set +e
+          cargo check --locked --all-targets 2>&1 | tee check.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -E "^error" -A5 check.log | head -50 | tr -d '\r' | sed 's/%/%25/g' | while IFS= read -r line; do
+              echo "::error title=cargo::$line"
+            done
+          fi
+          exit $status
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: musl target
+        run: |
+          sudo apt-get install -y musl-tools
+          rustup target add x86_64-unknown-linux-musl
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: musl-ci
+
+      - name: build
+        run: |
+          set +e
+          cargo build --profile ci --locked --target x86_64-unknown-linux-musl 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -E "^error" -A5 build.log | head -50 | tr -d '\r' | sed 's/%/%25/g' | while IFS= read -r line; do
+              echo "::error title=cargo::$line"
+            done
+          fi
+          exit $status
+
+      - name: kobo protocol smoke test
+        env:
+          BIN: target/x86_64-unknown-linux-musl/ci/kopen
+          API_KEY: smoketestkey123
+          LIBRARY_PATH: /tmp/library
+          PUBLIC_URL: http://127.0.0.1:3000
+          LIBRARY_REFRESH_SECONDS: "2"
+          COVER_CACHE_DIR: /tmp/covers
+          DATA_DIR: /tmp/data
+          KOBO_STORE: "off"
+          RUST_LOG: info
+        run: bash ci/smoke.sh

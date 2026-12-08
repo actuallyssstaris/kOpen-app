@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library - kOpen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="kopen">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/reader.css?v=25">
+</head>
+<body class="shelf-page">
+
+<main class="shelf">
+  <header class="shelf-head">
+    <div class="shelf-title">
+      <p class="eyebrow">kopen</p>
+      <h1>Library</h1>
+    </div>
+    <a class="button" href="/store">Store</a>
+    <a class="button" href="/drop">Drop a book</a>
+    <div class="shelf-search" role="search">
+      <svg class="shelf-search-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.2 3.2"/></svg>
+      <input id="shelf-search" type="search" placeholder="Search title, author, or series…" aria-label="Search library" aria-controls="shelf-grid" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <span class="shelf-search-count" id="shelf-search-count" aria-hidden="true"></span>
+      <span class="sr-only" id="shelf-search-status" aria-live="polite"></span>
+      <button class="shelf-search-clear" id="shelf-search-clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"/></svg></button>
+    </div>
+    <p class="lede">{{COUNT}}. Where you stop here is where the reader picks up.</p>
+  </header>
+  <ul class="shelf-grid" id="shelf-grid">{{BOOKS}}</ul>
+  <div class="shelf-empty" id="shelf-empty" hidden>
+    <p id="shelf-empty-text">No books match your search.</p>
+    <button class="shelf-empty-clear" id="shelf-empty-clear" type="button">Clear search</button>
+  </div>
+</main>
+
+<dialog class="stack-dialog" id="stack-dialog" aria-labelledby="stack-dialog-title">
+  <div class="stack-dialog-head">
+    <div class="stack-dialog-meta">
+      <h2 id="stack-dialog-title"></h2>
+      <p class="stack-dialog-sub" id="stack-dialog-sub"></p>
+    </div>
+    <button class="stack-dialog-close" id="stack-dialog-close" type="button" aria-label="Close series"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4 12 12M12 4 4 12"/></svg></button>
+  </div>
+  <div class="stack-dialog-body">
+    <ul class="shelf-grid stack-dialog-grid" id="stack-dialog-grid"></ul>
+  </div>
+</dialog>
+
+<script src="/shelf.js?v=10" defer></script>
+<script src="/pwa.js?v=1" defer></script>
+
+</body>
+</html>

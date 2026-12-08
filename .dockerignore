@@ -1,0 +1,11 @@
+.git
+.github
+ci
+.env
+data
+library
+target
+README.md
+docs
+site-alt
+.local
